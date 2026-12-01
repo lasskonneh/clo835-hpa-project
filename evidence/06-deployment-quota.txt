@@ -1,0 +1,46 @@
+Name:                   102783255-burn
+Namespace:              102783255-hpa
+CreationTimestamp:      Mon, 09 Nov 2026 21:15:18 -0500
+Labels:                 app=102783255-burn
+                        student-id=102783255
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=102783255-burn
+Replicas:               10 desired | 4 updated | 4 total | 4 available | 6 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=102783255-burn
+           student-id=102783255
+  Containers:
+   burn:
+    Image:      lasskonneh/102783255-burn:v1
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:  500m
+    Requests:
+      cpu:      200m
+    Liveness:   http-get http://:http/ delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/ delay=2s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Environment:
+      STUDENT_ID:  102783255
+      APP_MODE:    <set to the key 'APP_MODE' in secret '102783255-app-secret'>  Optional: false
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type             Status  Reason
+  ----             ------  ------
+  Progressing      True    NewReplicaSetAvailable
+  Available        False   MinimumReplicasUnavailable
+  ReplicaFailure   True    FailedCreate
+OldReplicaSets:    <none>
+NewReplicaSet:     102783255-burn-6d5f56ccb4 (4/10 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  8m4s   deployment-controller  Scaled up replica set 102783255-burn-6d5f56ccb4 from 1 to 3
+  Normal  ScalingReplicaSet  7m50s  deployment-controller  Scaled up replica set 102783255-burn-6d5f56ccb4 from 3 to 5
+  Normal  ScalingReplicaSet  7m19s  deployment-controller  Scaled up replica set 102783255-burn-6d5f56ccb4 from 5 to 10

@@ -1,0 +1,38 @@
+Name:                                                  102783255-burn-hpa
+Namespace:                                             102783255-hpa
+Labels:                                                app=102783255-burn
+                                                       student-id=102783255
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 09 Nov 2026 21:15:20 -0500
+Reference:                                             Deployment/102783255-burn
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  130% (260m) / 50%
+Min replicas:                                          1
+Max replicas:                                          10
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       10 current / 10 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason             Age    From                       Message
+  ----     ------             ----   ----                       -------
+  Warning  FailedGetScale     8h     horizontal-pod-autoscaler  Unauthorized
+  Normal   SuccessfulRescale  8m4s   horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale  7m49s  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale  7m18s  horizontal-pod-autoscaler  New size: 10; reason: cpu resource utilization (percentage of request) above target

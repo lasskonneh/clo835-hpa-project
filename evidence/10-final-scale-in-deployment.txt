@@ -1,0 +1,2 @@
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+102783255-burn   1/1     1            1           38h
