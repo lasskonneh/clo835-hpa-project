@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+exec > >(tee -a /var/log/hpa-project-setup.log) 2>&1
+trap 'status=$?; echo "ERROR: setup failed at line $LINENO (exit $status)" >&2; exit "$status"' ERR
+
+PROJECT_URL='${project_url}'
+PROJECT_COMMIT='${project_commit}'
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y ca-certificates curl docker.io git
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+workdir="$(mktemp -d)"
+trap 'rm -rf "$workdir"' EXIT
+
+curl -fsSL --retry 4 -o "$workdir/kind" \
+  https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64
+echo "a6875aaea358acf0ac07786b1a6755d08fd640f4c79b7a2e46681cc13f49a04b  $workdir/kind" | sha256sum --check
+install -m 0755 "$workdir/kind" /usr/local/bin/kind
+
+curl -fsSL --retry 4 -o "$workdir/kubectl" \
+  https://dl.k8s.io/release/v1.32.2/bin/linux/amd64/kubectl
+echo "4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea  $workdir/kubectl" | sha256sum --check
+install -m 0755 "$workdir/kubectl" /usr/local/bin/kubectl
+
+sudo -H -u ubuntu git clone "$PROJECT_URL" /home/ubuntu/clo835-hpa-project
+sudo -H -u ubuntu git -C /home/ubuntu/clo835-hpa-project checkout --detach "$PROJECT_COMMIT"
+sudo -H -u ubuntu docker info >/dev/null
+sudo -H -u ubuntu bash -c 'cd /home/ubuntu/clo835-hpa-project && ./bootstrap.sh'
+
+echo "Project setup completed for commit $PROJECT_COMMIT."

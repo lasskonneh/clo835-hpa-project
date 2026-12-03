@@ -133,3 +133,11 @@ kind delete cluster --name 102783255-hpa
 - `apply-quota.sh` — renders and applies the ResourceQuota
 - `bootstrap.sh` — creates and configures the cluster
 - `kind-config.yaml` — defines the three-node kind cluster
+
+
+
+
+
+## Deploying on AWS
+
+See the [AWS deployment guide](aws/README.md).

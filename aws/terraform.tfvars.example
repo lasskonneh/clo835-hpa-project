@@ -1,0 +1,9 @@
+region         = "us-east-1"
+key_name       = "YOUR-EC2-KEY-PAIR-NAME"
+ssh_cidr       = "YOUR-PUBLIC-IP/32"
+project_commit = "PASTE-THE-40-CHARACTER-COMMIT-HASH"
+
+# Optional overrides:
+# instance_type        = "m5.large"
+# project_url          = "https://github.com/YOUR-USER/YOUR-PUBLIC-FORK.git"
+# lab_instance_profile = "LabInstanceProfile"
